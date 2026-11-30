@@ -5,6 +5,8 @@ Bible inside your AI assistant: local, offline, zero dependencies.
 
 [中文](README.md)
 
+[![Ezra-Zhao/bible-cuv-mcp MCP server](https://glama.ai/mcp/servers/Ezra-Zhao/bible-cuv-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Ezra-Zhao/bible-cuv-mcp)
+
 > **About the base text (please read first)**
 > The verses come from [bible-cuv-dataset](https://github.com/Ezra-Zhao/bible-cuv-dataset).
 > The base text is the **1919 Chinese Union Version translation, in the

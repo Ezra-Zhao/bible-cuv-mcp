@@ -4,6 +4,8 @@
 
 [English](README.en.md)
 
+[![Ezra-Zhao/bible-cuv-mcp MCP server](https://glama.ai/mcp/servers/Ezra-Zhao/bible-cuv-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Ezra-Zhao/bible-cuv-mcp)
+
 > **底本口径（请先读）**
 > 本服务器的经文来自 [bible-cuv-dataset](https://github.com/Ezra-Zhao/bible-cuv-dataset)，
 > 底本为 **1919 年和合本译文（圣经公会电子本字形）**：译文是 1919 年官话和合本，
