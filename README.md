@@ -6,6 +6,8 @@
 
 [![Ezra-Zhao/bible-cuv-mcp MCP server](https://glama.ai/mcp/servers/Ezra-Zhao/bible-cuv-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Ezra-Zhao/bible-cuv-mcp)
 
+[![GitHub stars](https://img.shields.io/github/stars/Ezra-Zhao/bible-cuv-mcp?style=social)](https://github.com/Ezra-Zhao/bible-cuv-mcp/stargazers) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-%3E%3D3.9-blue)
+
 > **底本口径（请先读）**
 > 本服务器的经文来自 [bible-cuv-dataset](https://github.com/Ezra-Zhao/bible-cuv-dataset)，
 > 底本为 **1919 年和合本译文（圣经公会电子本字形）**：译文是 1919 年官话和合本，
