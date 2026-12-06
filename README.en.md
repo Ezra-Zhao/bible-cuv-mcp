@@ -93,3 +93,14 @@ args = ["/path/to/bible-cuv-mcp/server.py"]
 - **Code**: MIT © 2026 Guangyi Zhao, see [LICENSE](LICENSE).
 - The 1919 translation itself is in the public domain; see the base-text
   note at the top for this repo's labeling.
+
+## Hosted version (zero install)
+
+Prefer not to install Python locally? Use the hosted endpoint — any MCP client just needs the URL:
+
+- Endpoint: `https://church-a.tailc50592.ts.net:8443/mcp`
+- Auth: header `Authorization: Bearer <key>`
+- Free trial key (100 calls/day, shared pool): `bk-free-e318ed2db74f16f78bab5543b4685026`
+- Personal tier $15/mo (higher limits + priority support): payment channel is being set up — email ezra777.zhao@gmail.com for a key.
+
+Client config example: see [HOSTED.md](HOSTED.md).

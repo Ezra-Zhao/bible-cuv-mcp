@@ -109,3 +109,14 @@ test_mcp.py        实测脚本（21 项断言，期望值独立从数据重算�
 data/books.json    书卷索引（66 卷）
 data/books/*.jsonl 66 卷经文，一行一节（text 简体 / text_trad 繁体）
 ```
+
+## 托管版（免安装）
+
+不想在本地装 Python？直接用托管端点，任何 MCP 客户端填一条 URL 即可：
+
+- 端点：`https://church-a.tailc50592.ts.net:8443/mcp`
+- 鉴权：请求头 `Authorization: Bearer <key>`
+- 免费试用 key（每日 100 次，全网共享额度）：`bk-free-e318ed2db74f16f78bab5543b4685026`
+- 个人档 $15/月（额度放大＋优先支持）：付款通道开通中，先邮件 ezra777.zhao@gmail.com 申请 key。
+
+客户端配置示例见 [HOSTED.md](HOSTED.md)。
