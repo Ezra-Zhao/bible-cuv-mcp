@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+# 真实 key 与用量数据绝不进仓
+keys.json
+usage.json

@@ -256,22 +256,36 @@ def error(req_id, code, message):
           "error": {"code": code, "message": message}})
 
 
-def handle(req):
+def _result_obj(req_id, payload):
+    return {"jsonrpc": "2.0", "id": req_id, "result": payload}
+
+
+def _error_obj(req_id, code, message):
+    return {"jsonrpc": "2.0", "id": req_id,
+            "error": {"code": code, "message": message}}
+
+
+def dispatch(req):
+    """处理一条 JSON-RPC 请求，返回响应 dict；通知返回 None。
+
+    stdio 传输（handle）与 HTTP 传输（server_http.py）共用此入口，
+    保证两种传输行为一致。
+    """
     method = req.get("method")
     req_id = req.get("id")
     params = req.get("params") or {}
 
     if method == "initialize":
-        result(req_id, {
+        return _result_obj(req_id, {
             "protocolVersion": PROTOCOL_VERSION,
             "capabilities": {"tools": {}},
             "serverInfo": {"name": SERVER_NAME, "version": SERVER_VERSION},
         })
     elif method == "ping":
         if req_id is not None:
-            result(req_id, {})
+            return _result_obj(req_id, {})
     elif method == "tools/list":
-        result(req_id, {"tools": [
+        return _result_obj(req_id, {"tools": [
             {k: t[k] for k in ("name", "description", "inputSchema")}
             for t in TOOLS
         ]})
@@ -279,31 +293,38 @@ def handle(req):
         name = params.get("name")
         tool = _TOOL_MAP.get(name)
         if tool is None:
-            result(req_id, {
+            return _result_obj(req_id, {
                 "content": [{"type": "text",
                              "text": f"未知工具：{name}"}],
                 "isError": True,
             })
-            return
         try:
             text = tool["handler"](params.get("arguments") or {})
-            result(req_id, {"content": [{"type": "text", "text": text}]})
+            return _result_obj(req_id,
+                               {"content": [{"type": "text", "text": text}]})
         except ToolError as e:
-            result(req_id, {
+            return _result_obj(req_id, {
                 "content": [{"type": "text", "text": str(e)}],
                 "isError": True,
             })
         except Exception as e:  # 兜底：任何异常都不许打死服务器
-            result(req_id, {
+            return _result_obj(req_id, {
                 "content": [{"type": "text",
                              "text": f"服务器内部错误：{type(e).__name__}: {e}"}],
                 "isError": True,
             })
     elif req_id is not None:
         if isinstance(method, str) and method.startswith("notifications/"):
-            return
-        error(req_id, -32601, f"Method not found: {method}")
+            return None
+        return _error_obj(req_id, -32601, f"Method not found: {method}")
     # 无 id 的通知（notifications/*）不回响应
+    return None
+
+
+def handle(req):
+    resp = dispatch(req)
+    if resp is not None:
+        send(resp)
 
 
 def main():

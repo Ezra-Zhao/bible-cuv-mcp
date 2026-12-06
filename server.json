@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Ezra-Zhao/bible-cuv-mcp",
+  "description": "Complete Chinese Union Version Bible as a local MCP server: passage lookup and verse search.",
+  "repository": {
+    "url": "https://github.com/Ezra-Zhao/bible-cuv-mcp",
+    "source": "github",
+    "id": "1478320328"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Ezra-Zhao/bible-cuv-mcp/releases/download/v1.0.0/bible-cuv-mcp.mcpb",
+      "fileSha256": "a02215677eee004dc74454c420a8bdd61f1cc101db1a44510ba701246bdeebe7",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
