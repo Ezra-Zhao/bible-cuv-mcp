@@ -1,7 +1,10 @@
 # bible-cuv-mcp
 
-**A Chinese Union Version (CUV) Bible MCP server** — the complete Chinese
-Bible inside your AI assistant: local, offline, zero dependencies.
+**A Chinese Union Version (CUV) Bible MCP server** — add a complete Chinese
+Bible to your product: the full CUV text as an interface, built for developers
+and content teams making Bible apps, church websites, and AI Bible-study
+products. Two ways to use it: self-host locally (offline, zero dependencies),
+or connect to the hosted endpoint (zero install — one URL and you're in).
 
 [中文](README.md)
 
@@ -18,12 +21,38 @@ Bible inside your AI assistant: local, offline, zero dependencies.
 > edition, nor the 1988 New Punctuation edition. All known deviations are
 > documented in the dataset repo's DEVIATIONS.md.
 
+## What you can do with it
+
+- **Passage lookup inside Bible apps**: a reader opens any book and chapter
+  and the text is simply there; a keyword search lists every hit across the
+  whole Bible — no scripture database to maintain, and the base text's
+  provenance is documented, not hand-waved.
+- **Verse of the day on church websites**: `verse_of_the_day` picks
+  deterministically by date — the same verse on every machine on the same
+  day, so the website, the newsletter, and the group message agree without
+  anyone scheduling them.
+- **Scripture retrieval for AI Bible-study products**: when an AI assistant
+  answers a Bible question, it quotes real verses fetched from local data,
+  verse by verse and checkable at the source — not text generated from memory.
+
+## Two ways to use it
+
+| | Self-hosted (free, open source) | Hosted (zero install) |
+|---|---|---|
+| Who it's for | Developers who can run Python locally | Products and teams that want to plug in and go |
+| How | Clone this repo, `python3 server.py` (see Quick start) | Any MCP client: endpoint `https://church-a.tailc50592.ts.net:8443/mcp` + a key |
+| Cost | $0 — data and code fully open | Free trial (100 calls/day); personal tier $15/mo — payment channel being set up, email for a key for now |
+
+The trial key and a client config example are in "Hosted version (zero install)" below and in [HOSTED.md](HOSTED.md).
+
 ## What it is
 
 A [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server
 that serves the full CUV text — 66 books / 1,189 chapters / 31,103 verses —
 locally to MCP clients such as Claude Code, Codex and Cursor: look up
-passages, search keywords, get a verse of the day. No network, no API calls.
+passages, search keywords, get a verse of the day. Run locally, it needs
+no network and makes no API calls (the hosted version is reached over the
+network — see above).
 
 - **Pure Python standard library**, no external dependencies, Python ≥ 3.9;
 - **Data bundled in-repo** (`data/`, ~11 MB) — clone and run;
